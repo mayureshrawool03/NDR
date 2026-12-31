@@ -1,0 +1,1035 @@
+{
+ "version": 1,
+ "note": "Source of truth for the rules that can be tuned from the console. Defaults must equal ml/app/config.py (DEFAULT_RULES, DEFAULT_CAMPAIGN); this file is kept byte-identical in backend/server/notify/rules.catalog.json and ml/app/rules_catalog.json (a test enforces both).",
+ "rules": [
+  {
+   "id": "port_scan",
+   "name": "Port scan (external source)",
+   "group": "traffic",
+   "category": "port_scan",
+   "description": "One external source contacts many distinct destination ports in a five-minute window.",
+   "required_telemetry": [
+    "traffic_logs (firewall TRAFFIC)"
+   ],
+   "params": [
+    {
+     "key": "min_dports",
+     "target": "rules",
+     "label": "Distinct destination ports",
+     "type": "int",
+     "default": 40,
+     "min": 5,
+     "max": 5000,
+     "unit": ""
+    },
+    {
+     "key": "min_sessions",
+     "target": "rules",
+     "label": "Minimum sessions",
+     "type": "int",
+     "default": 40,
+     "min": 5,
+     "max": 10000,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Counts firewall-logged sessions only; traffic that does not cross the firewall is invisible. Does not distinguish a scanner from a vulnerability assessment."
+  },
+  {
+   "id": "repeated_denied",
+   "name": "Repeated denied connections",
+   "group": "traffic",
+   "category": "repeated_denied_connections",
+   "description": "One source accumulates many denied sessions in a window.",
+   "required_telemetry": [
+    "traffic_logs (firewall TRAFFIC)"
+   ],
+   "params": [
+    {
+     "key": "min_denied",
+     "target": "rules",
+     "label": "Denied sessions",
+     "type": "int",
+     "default": 100,
+     "min": 5,
+     "max": 100000,
+     "unit": ""
+    },
+    {
+     "key": "min_deny_ratio",
+     "target": "rules",
+     "label": "Minimum deny ratio",
+     "type": "float",
+     "default": 0.5,
+     "min": 0.1,
+     "max": 1.0,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "A denial is a firewall policy outcome, not a successful intrusion."
+  },
+  {
+   "id": "outbound_exfil_volume",
+   "name": "Large outbound volume",
+   "group": "traffic",
+   "category": "outbound_volume_anomaly",
+   "description": "An internal asset sends an unusually large volume to external destinations.",
+   "required_telemetry": [
+    "traffic_logs (firewall TRAFFIC)"
+   ],
+   "params": [
+    {
+     "key": "min_bytes",
+     "target": "rules",
+     "label": "Bytes sent",
+     "type": "int",
+     "default": 524288000,
+     "min": 1048576,
+     "max": 1099511627776,
+     "unit": "bytes"
+    },
+    {
+     "key": "min_z",
+     "target": "rules",
+     "label": "Minimum robust z-score",
+     "type": "float",
+     "default": 6.0,
+     "min": 2.0,
+     "max": 50.0,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Volume alone does not prove exfiltration; backups, updates and CDNs look similar. Needs a baseline to be meaningful."
+  },
+  {
+   "id": "new_external_destinations",
+   "name": "New external destinations",
+   "group": "traffic",
+   "category": "new_external_destinations",
+   "description": "An asset contacts many external addresses it has not contacted before.",
+   "required_telemetry": [
+    "traffic_logs (firewall TRAFFIC)"
+   ],
+   "params": [
+    {
+     "key": "min_new",
+     "target": "rules",
+     "label": "First-seen destinations",
+     "type": "int",
+     "default": 25,
+     "min": 3,
+     "max": 10000,
+     "unit": ""
+    },
+    {
+     "key": "min_sessions",
+     "target": "rules",
+     "label": "Minimum sessions",
+     "type": "int",
+     "default": 25,
+     "min": 3,
+     "max": 10000,
+     "unit": ""
+    },
+    {
+     "key": "min_z",
+     "target": "rules",
+     "label": "Minimum robust z-score",
+     "type": "float",
+     "default": 4.0,
+     "min": 2.0,
+     "max": 50.0,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "\"First seen\" is relative to retained history; early in a deployment most relationships look new."
+  },
+  {
+   "id": "outbound_fanout",
+   "name": "Outbound fan-out",
+   "group": "traffic",
+   "category": "outbound_fanout_anomaly",
+   "description": "An asset talks to an unusually large number of distinct external destinations.",
+   "required_telemetry": [
+    "traffic_logs (firewall TRAFFIC)"
+   ],
+   "params": [
+    {
+     "key": "min_peers",
+     "target": "rules",
+     "label": "Distinct destinations",
+     "type": "int",
+     "default": 200,
+     "min": 10,
+     "max": 100000,
+     "unit": ""
+    },
+    {
+     "key": "min_z",
+     "target": "rules",
+     "label": "Minimum robust z-score",
+     "type": "float",
+     "default": 4.0,
+     "min": 2.0,
+     "max": 50.0,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Proxies, mail servers and crawlers legitimately fan out; judged against the asset baseline."
+  },
+  {
+   "id": "lateral_movement",
+   "name": "Lateral movement indicator",
+   "group": "traffic",
+   "category": "lateral_movement_indicator",
+   "description": "An internal asset contacts many new internal peers across several ports.",
+   "required_telemetry": [
+    "traffic_logs (firewall TRAFFIC)"
+   ],
+   "params": [
+    {
+     "key": "min_new_peers",
+     "target": "rules",
+     "label": "First-seen internal peers",
+     "type": "int",
+     "default": 10,
+     "min": 2,
+     "max": 1000,
+     "unit": ""
+    },
+    {
+     "key": "min_dports",
+     "target": "rules",
+     "label": "Distinct internal ports",
+     "type": "int",
+     "default": 5,
+     "min": 1,
+     "max": 1000,
+     "unit": ""
+    },
+    {
+     "key": "min_z",
+     "target": "rules",
+     "label": "Minimum robust z-score",
+     "type": "float",
+     "default": 4.0,
+     "min": 2.0,
+     "max": 50.0,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Only traffic crossing the firewall is seen; same-VLAN east-west traffic is invisible. An indicator, not proof."
+  },
+  {
+   "id": "failed_outbound",
+   "name": "Failed outbound connections",
+   "group": "traffic",
+   "category": "failed_outbound_connections",
+   "description": "An internal asset has many denied outbound sessions.",
+   "required_telemetry": [
+    "traffic_logs (firewall TRAFFIC)"
+   ],
+   "params": [
+    {
+     "key": "min_denied",
+     "target": "rules",
+     "label": "Denied sessions",
+     "type": "int",
+     "default": 100,
+     "min": 5,
+     "max": 100000,
+     "unit": ""
+    },
+    {
+     "key": "min_z",
+     "target": "rules",
+     "label": "Minimum robust z-score",
+     "type": "float",
+     "default": 4.0,
+     "min": 2.0,
+     "max": 50.0,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "May be a misconfigured service or blocked software rather than malware."
+  },
+  {
+   "id": "long_session",
+   "name": "Long session",
+   "group": "traffic",
+   "category": "long_session",
+   "description": "An outbound session lasts far longer than usual for the asset.",
+   "required_telemetry": [
+    "traffic_logs (firewall TRAFFIC)"
+   ],
+   "params": [
+    {
+     "key": "min_elapsed_sec",
+     "target": "rules",
+     "label": "Session length",
+     "type": "int",
+     "default": 21600,
+     "min": 600,
+     "max": 604800,
+     "unit": "seconds"
+    },
+    {
+     "key": "p95_multiple",
+     "target": "rules",
+     "label": "Multiple of the 95th percentile",
+     "type": "float",
+     "default": 3.0,
+     "min": 1.0,
+     "max": 20.0,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Long sessions are normal for VPNs, streaming and database connections."
+  },
+  {
+   "id": "beaconing",
+   "name": "Periodic connections (beaconing)",
+   "group": "traffic",
+   "category": "periodic_connections",
+   "description": "Regular, clock-like connections from one asset to one destination and port.",
+   "required_telemetry": [
+    "traffic_logs (firewall TRAFFIC)"
+   ],
+   "params": [
+    {
+     "key": "min_events",
+     "target": "rules",
+     "label": "Minimum events",
+     "type": "int",
+     "default": 12,
+     "min": 5,
+     "max": 1000,
+     "unit": ""
+    },
+    {
+     "key": "max_cv",
+     "target": "rules",
+     "label": "Maximum coefficient of variation",
+     "type": "float",
+     "default": 0.25,
+     "min": 0.01,
+     "max": 1.0,
+     "unit": ""
+    },
+    {
+     "key": "min_span_sec",
+     "target": "rules",
+     "label": "Minimum span",
+     "type": "int",
+     "default": 3600,
+     "min": 600,
+     "max": 86400,
+     "unit": "seconds"
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "A lead, never proof of command and control: monitoring agents, NTP and health checks are also periodic."
+  },
+  {
+   "id": "sensitive_service_attempts",
+   "name": "Repeated attempts to SSH, RDP and database ports",
+   "group": "traffic",
+   "category": "repeated_service_access_attempts",
+   "description": "An external source makes many connection attempts to a remote-access or database service (SSH, Telnet, RDP, VNC, WinRM, SMB, MySQL, PostgreSQL, SQL Server, Oracle, MongoDB, Redis, ClickHouse) on one internal address within a five-minute window.",
+   "required_telemetry": [
+    "traffic_logs (firewall TRAFFIC)"
+   ],
+   "params": [
+    {
+     "key": "min_sessions",
+     "target": "rules",
+     "label": "Connection attempts in one window",
+     "type": "int",
+     "default": 30,
+     "min": 5,
+     "max": 100000
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity. A rule alone cannot reach high or critical without a second independent signal.",
+   "limitations": "Firewall logs record connections, not authentication results: this cannot say that logins failed or succeeded, and cannot confirm a brute force. Only inbound (external to internal) traffic is considered. Vulnerability scanners and uptime monitors look the same; use a scoped exception for authorised sources. Ports watched: 22, 23, 445, 1433, 1521, 3306, 3389, 5432, 5900, 5985, 5986, 6379, 8123, 9000, 27017."
+  },
+  {
+   "id": "critical_signature",
+   "name": "Critical firewall signature",
+   "group": "threat",
+   "category": "critical_exploit_attempt",
+   "description": "The firewall matched a CRITICAL threat signature from one source.",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)"
+   ],
+   "params": [],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "A signature match is an attempt indicator; it does not show the target was compromised. Severity cannot go below the firewall floor."
+  },
+  {
+   "id": "repeated_high_severity",
+   "name": "Repeated high-severity signatures",
+   "group": "threat",
+   "category": "repeated_exploitation",
+   "description": "Several high or critical signature matches from one source within one hour.",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)"
+   ],
+   "params": [
+    {
+     "key": "repeated_exploit_min",
+     "target": "campaign",
+     "label": "Events in one hour",
+     "type": "int",
+     "default": 5,
+     "min": 2,
+     "max": 1000,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Attempts, not confirmed exploitation."
+  },
+  {
+   "id": "repeated_rce",
+   "name": "Repeated remote-code-execution indicators",
+   "group": "threat",
+   "category": "repeated_rce_indicators",
+   "description": "Repeated RCE signature matches from one source (the threshold also applies to command-injection indicators).",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)"
+   ],
+   "params": [
+    {
+     "key": "family_repeat_min",
+     "target": "campaign",
+     "label": "Matches from one source",
+     "type": "int",
+     "default": 3,
+     "min": 2,
+     "max": 1000,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Signature matches are attempts, not confirmed execution."
+  },
+  {
+   "id": "repeated_command_injection",
+   "name": "Repeated command-injection indicators",
+   "group": "threat",
+   "category": "repeated_command_injection",
+   "description": "Repeated command-injection signature matches from one source (threshold shared with repeated_rce).",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)"
+   ],
+   "params": [],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Attempts, not confirmed execution. Threshold: see repeated_rce."
+  },
+  {
+   "id": "threat_many_targets",
+   "name": "One source, many targets",
+   "group": "threat",
+   "category": "one_source_many_targets",
+   "description": "Threat signatures from one source across several destinations.",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)"
+   ],
+   "params": [
+    {
+     "key": "many_targets_min",
+     "target": "campaign",
+     "label": "Distinct destinations",
+     "type": "int",
+     "default": 3,
+     "min": 2,
+     "max": 1000,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "A sweep indicator; internet background scanning also looks like this."
+  },
+  {
+   "id": "threat_many_ports",
+   "name": "One source, many ports",
+   "group": "threat",
+   "category": "one_source_many_ports",
+   "description": "Threat signatures from one source across several destination ports.",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)"
+   ],
+   "params": [
+    {
+     "key": "many_ports_min",
+     "target": "campaign",
+     "label": "Distinct ports",
+     "type": "int",
+     "default": 3,
+     "min": 2,
+     "max": 1000,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Same limitation as one-source-many-targets."
+  },
+  {
+   "id": "high_signature_alert_only",
+   "name": "High-severity signature not blocked",
+   "group": "threat",
+   "category": "exploit_not_blocked",
+   "description": "A high or critical signature was alerted but the session continued.",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)"
+   ],
+   "params": [],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "\"Not blocked\" describes the firewall action, not the outcome on the target."
+  },
+  {
+   "id": "signature_with_server_response",
+   "name": "Signature with server response",
+   "group": "threat",
+   "category": "exploit_possible_response",
+   "description": "A signature matched in a session where the server returned a meaningful amount of data.",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)",
+    "traffic_logs (firewall TRAFFIC)"
+   ],
+   "params": [
+    {
+     "key": "responded_bytes",
+     "target": "campaign",
+     "label": "Server bytes returned",
+     "type": "int",
+     "default": 10000,
+     "min": 100,
+     "max": 10000000,
+     "unit": "bytes"
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Evidence the target answered; not evidence that the exploit worked."
+  },
+  {
+   "id": "internal_asset_signature",
+   "name": "Threat signature from an internal asset",
+   "group": "threat",
+   "category": "threat_from_internal_asset",
+   "description": "An internal address is the source of exploit or spyware signatures.",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)"
+   ],
+   "params": [],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Can be a compromised host or an authorised scanner; verify the asset."
+  },
+  {
+   "id": "slow_scan",
+   "name": "Slow horizontal scan",
+   "group": "threat",
+   "category": "slow_horizontal_scan",
+   "description": "One source contacts many distinct internal targets over the day, however thin per window.",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)",
+    "traffic_logs (firewall TRAFFIC)"
+   ],
+   "params": [
+    {
+     "key": "slow_scan_targets",
+     "target": "campaign",
+     "label": "Distinct internal targets",
+     "type": "int",
+     "default": 15,
+     "min": 3,
+     "max": 1000,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Low-and-slow scanning is visible only in the firewall-logged traffic."
+  },
+  {
+   "id": "persistent_source",
+   "name": "Persistent probing",
+   "group": "threat",
+   "category": "persistent_probing",
+   "description": "A source is present for many hours together with firewall signatures or a pattern of denies.",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)",
+    "traffic_logs (firewall TRAFFIC)"
+   ],
+   "params": [
+    {
+     "key": "persistent_hours",
+     "target": "campaign",
+     "label": "Hours present",
+     "type": "int",
+     "default": 4,
+     "min": 2,
+     "max": 24,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Persistence alone is internet background and does not count without signatures or denies."
+  },
+  {
+   "id": "repeated_denied_campaign",
+   "name": "Repeated denied connections (campaign)",
+   "group": "threat",
+   "category": "repeated_denied_connections",
+   "description": "A source accumulates many denied connections over the horizon.",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)",
+    "traffic_logs (firewall TRAFFIC)"
+   ],
+   "params": [
+    {
+     "key": "repeated_denied_min",
+     "target": "campaign",
+     "label": "Denied sessions",
+     "type": "int",
+     "default": 20,
+     "min": 5,
+     "max": 100000,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Denied is a policy outcome."
+  },
+  {
+   "id": "allowed_then_blocked",
+   "name": "Allowed, then blocked",
+   "group": "threat",
+   "category": "allowed_then_blocked",
+   "description": "A source was allowed through and later blocked or reset.",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)",
+    "traffic_logs (firewall TRAFFIC)"
+   ],
+   "params": [],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Describes firewall verdict sequence only."
+  },
+  {
+   "id": "multi_stage",
+   "name": "Multi-stage source activity",
+   "group": "threat",
+   "category": "multi_stage_source_activity",
+   "description": "A source shows several stages (probe, signature, response) in order.",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)",
+    "traffic_logs (firewall TRAFFIC)"
+   ],
+   "params": [],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Stages are correlation-derived labels; timestamps are facts."
+  },
+  {
+   "id": "multi_signature_one_destination",
+   "name": "Several exploit categories, one destination",
+   "group": "threat",
+   "category": "multiple_exploit_categories",
+   "description": "Several distinct signature families from one source against one destination.",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)"
+   ],
+   "params": [
+    {
+     "key": "multi_signature_min",
+     "target": "campaign",
+     "label": "Distinct signatures",
+     "type": "int",
+     "default": 3,
+     "min": 2,
+     "max": 100,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Attempts only."
+  },
+  {
+   "id": "distributed_sources",
+   "name": "Distributed sources against one asset",
+   "group": "threat",
+   "category": "distributed_targeting",
+   "description": "Many external sources trigger signatures against one asset.",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)"
+   ],
+   "params": [
+    {
+     "key": "distributed_sources_min",
+     "target": "campaign",
+     "label": "Distinct sources",
+     "type": "int",
+     "default": 10,
+     "min": 3,
+     "max": 1000,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Many scanners hit exposed services; this is not coordination by itself."
+  },
+  {
+   "id": "same_application",
+   "name": "Repeated attacks on one application",
+   "group": "threat",
+   "category": "repeated_attacks_same_application",
+   "description": "Many threat events against one application on one asset.",
+   "required_telemetry": [
+    "threat_logs (firewall THREAT)"
+   ],
+   "params": [
+    {
+     "key": "same_application_min",
+     "target": "campaign",
+     "label": "Threat events",
+     "type": "int",
+     "default": 50,
+     "min": 5,
+     "max": 100000,
+     "unit": ""
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity.",
+   "limitations": "Volume of attempts against an exposed application, not compromise."
+  },
+  {
+   "id": "web_sensitive_paths",
+   "name": "Requests for sensitive web paths",
+   "group": "traffic",
+   "category": "web_sensitive_path_probing",
+   "description": "Requests for paths such as /.env, /.git, phpMyAdmin, actuator or /etc/passwd from one source in one window.",
+   "required_telemetry": [
+    "http request logs (NDR_ML_HTTP_TABLE; not ingested by default)"
+   ],
+   "params": [
+    {
+     "key": "min_requests",
+     "target": "rules",
+     "label": "Requests in one window",
+     "type": "int",
+     "default": 5,
+     "min": 1,
+     "max": 1000000
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity. A rule alone cannot reach high or critical without a second independent signal.",
+   "limitations": "Request text only: whether the path exists or exposed anything is not established (2xx/3xx counts are shown). Scanners and authorised assessments look the same. Runs only when the source table is configured and has the documented columns (docs/APP_TELEMETRY.md)."
+  },
+  {
+   "id": "web_traversal",
+   "name": "Directory-traversal sequences in requests",
+   "group": "traffic",
+   "category": "web_path_traversal_indicators",
+   "description": "Requests containing ../ sequences (also URL-encoded) from one source.",
+   "required_telemetry": [
+    "http request logs (NDR_ML_HTTP_TABLE; not ingested by default)"
+   ],
+   "params": [
+    {
+     "key": "min_requests",
+     "target": "rules",
+     "label": "Requests in one window",
+     "type": "int",
+     "default": 3,
+     "min": 1,
+     "max": 1000000
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity. A rule alone cannot reach high or critical without a second independent signal.",
+   "limitations": "Request text only; the log does not show whether the application is vulnerable. Runs only when the source table is configured and has the documented columns (docs/APP_TELEMETRY.md)."
+  },
+  {
+   "id": "web_sqli",
+   "name": "SQL-injection-like request strings",
+   "group": "traffic",
+   "category": "web_sql_injection_indicators",
+   "description": "Requests containing strings such as UNION SELECT, OR 1=1, SLEEP(), information_schema.",
+   "required_telemetry": [
+    "http request logs (NDR_ML_HTTP_TABLE; not ingested by default)"
+   ],
+   "params": [
+    {
+     "key": "min_requests",
+     "target": "rules",
+     "label": "Requests in one window",
+     "type": "int",
+     "default": 3,
+     "min": 1,
+     "max": 1000000
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity. A rule alone cannot reach high or critical without a second independent signal.",
+   "limitations": "Pattern match on the request text; cannot tell a vulnerable endpoint or a successful injection from a blocked attempt. Security testing tools match too. Runs only when the source table is configured and has the documented columns (docs/APP_TELEMETRY.md)."
+  },
+  {
+   "id": "web_xss",
+   "name": "Script-injection-like request strings",
+   "group": "traffic",
+   "category": "web_xss_indicators",
+   "description": "Requests containing <script, javascript:, onerror= and similar.",
+   "required_telemetry": [
+    "http request logs (NDR_ML_HTTP_TABLE; not ingested by default)"
+   ],
+   "params": [
+    {
+     "key": "min_requests",
+     "target": "rules",
+     "label": "Requests in one window",
+     "type": "int",
+     "default": 3,
+     "min": 1,
+     "max": 1000000
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity. A rule alone cannot reach high or critical without a second independent signal.",
+   "limitations": "Pattern match on the request text only; reflected or stored success is not visible. Runs only when the source table is configured and has the documented columns (docs/APP_TELEMETRY.md)."
+  },
+  {
+   "id": "web_error_rate",
+   "name": "High 4xx/5xx share from one source",
+   "group": "traffic",
+   "category": "web_error_rate_anomaly",
+   "description": "At least half of one source's requests (minimum volume) return 4xx/5xx.",
+   "required_telemetry": [
+    "http request logs (NDR_ML_HTTP_TABLE; not ingested by default)"
+   ],
+   "params": [
+    {
+     "key": "min_requests",
+     "target": "rules",
+     "label": "Minimum requests in one window",
+     "type": "int",
+     "default": 50,
+     "min": 1,
+     "max": 1000000
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity. A rule alone cannot reach high or critical without a second independent signal.",
+   "limitations": "Static ratio with no per-site baseline. Runs only when the source table is configured and has the documented columns (docs/APP_TELEMETRY.md)."
+  },
+  {
+   "id": "web_auth_abuse",
+   "name": "Repeated 401/403 on login endpoints",
+   "group": "traffic",
+   "category": "web_auth_endpoint_abuse",
+   "description": "Repeated HTTP 401/403 answers on login/token endpoints for one source.",
+   "required_telemetry": [
+    "http request logs (NDR_ML_HTTP_TABLE; not ingested by default)"
+   ],
+   "params": [
+    {
+     "key": "min_failures",
+     "target": "rules",
+     "label": "401/403 responses in one window",
+     "type": "int",
+     "default": 10,
+     "min": 1,
+     "max": 1000000
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity. A rule alone cannot reach high or critical without a second independent signal.",
+   "limitations": "Status codes only; account names are not in the web log. Runs only when the source table is configured and has the documented columns (docs/APP_TELEMETRY.md)."
+  },
+  {
+   "id": "web_request_rate",
+   "name": "Very high request rate from one source",
+   "group": "traffic",
+   "category": "web_request_rate_anomaly",
+   "description": "A single source sends a very large number of requests to one site in one window.",
+   "required_telemetry": [
+    "http request logs (NDR_ML_HTTP_TABLE; not ingested by default)"
+   ],
+   "params": [
+    {
+     "key": "min_requests",
+     "target": "rules",
+     "label": "Requests in one window",
+     "type": "int",
+     "default": 600,
+     "min": 1,
+     "max": 1000000
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity. A rule alone cannot reach high or critical without a second independent signal.",
+   "limitations": "Static rate; busy proxies, crawlers and load tests look the same. Cannot confirm a flood or denial of service. Runs only when the source table is configured and has the documented columns (docs/APP_TELEMETRY.md)."
+  },
+  {
+   "id": "dns_query_rate",
+   "name": "Very high DNS query rate from one client",
+   "group": "traffic",
+   "category": "dns_high_query_rate",
+   "description": "One client issues a very large number of DNS queries in one window.",
+   "required_telemetry": [
+    "dns query logs (NDR_ML_DNS_TABLE; not ingested by default)"
+   ],
+   "params": [
+    {
+     "key": "min_queries",
+     "target": "rules",
+     "label": "Queries in one window",
+     "type": "int",
+     "default": 600,
+     "min": 1,
+     "max": 1000000
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity. A rule alone cannot reach high or critical without a second independent signal.",
+   "limitations": "Static rate; resolvers and proxies look the same. Runs only when the source table is configured and has the documented columns (docs/APP_TELEMETRY.md)."
+  },
+  {
+   "id": "dns_tunneling",
+   "name": "DNS tunnelling indicators",
+   "group": "traffic",
+   "category": "dns_tunneling_indicators",
+   "description": "Many unique subdomains of one registered domain from one client together with long/high-entropy names or TXT/NULL queries.",
+   "required_telemetry": [
+    "dns query logs (NDR_ML_DNS_TABLE; not ingested by default)"
+   ],
+   "params": [
+    {
+     "key": "min_unique_subdomains",
+     "target": "rules",
+     "label": "Unique subdomains in one window",
+     "type": "int",
+     "default": 40,
+     "min": 1,
+     "max": 1000000
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity. A rule alone cannot reach high or critical without a second independent signal.",
+   "limitations": "Indicators only. A unique-subdomain count alone never fires. Some security and cloud products use similar names; payload is not visible. Runs only when the source table is configured and has the documented columns (docs/APP_TELEMETRY.md)."
+  },
+  {
+   "id": "dns_nxdomain",
+   "name": "NXDOMAIN burst from one client",
+   "group": "traffic",
+   "category": "dns_nxdomain_burst",
+   "description": "At least half of a client's DNS queries (minimum volume) return NXDOMAIN.",
+   "required_telemetry": [
+    "dns query logs (NDR_ML_DNS_TABLE; not ingested by default)"
+   ],
+   "params": [
+    {
+     "key": "min_queries",
+     "target": "rules",
+     "label": "Minimum queries in one window",
+     "type": "int",
+     "default": 50,
+     "min": 1,
+     "max": 1000000
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity. A rule alone cannot reach high or critical without a second independent signal.",
+   "limitations": "Consistent with generated domains but also with misconfiguration and typos. Runs only when the source table is configured and has the documented columns (docs/APP_TELEMETRY.md)."
+  },
+  {
+   "id": "auth_bruteforce",
+   "name": "Repeated authentication failures",
+   "group": "traffic",
+   "category": "repeated_authentication_failures",
+   "description": "Many failed logins from one source to one service against few accounts, from explicit authentication outcomes.",
+   "required_telemetry": [
+    "authentication logs (NDR_ML_AUTH_TABLE; not ingested by default)"
+   ],
+   "params": [
+    {
+     "key": "min_failures",
+     "target": "rules",
+     "label": "Failures in one window",
+     "type": "int",
+     "default": 10,
+     "min": 1,
+     "max": 1000000
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity. A rule alone cannot reach high or critical without a second independent signal.",
+   "limitations": "Counts explicit failure outcomes only. A user with a wrong password looks the same; does not show success. Runs only when the source table is configured and has the documented columns (docs/APP_TELEMETRY.md)."
+  },
+  {
+   "id": "auth_spraying",
+   "name": "Password-spraying indicator",
+   "group": "traffic",
+   "category": "password_spraying_indicator",
+   "description": "One source fails logins for many different accounts in one window.",
+   "required_telemetry": [
+    "authentication logs (NDR_ML_AUTH_TABLE; not ingested by default)"
+   ],
+   "params": [
+    {
+     "key": "min_accounts",
+     "target": "rules",
+     "label": "Distinct accounts in one window",
+     "type": "int",
+     "default": 5,
+     "min": 1,
+     "max": 1000000
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity. A rule alone cannot reach high or critical without a second independent signal.",
+   "limitations": "Shared workstations and NAT addresses can look similar. Runs only when the source table is configured and has the documented columns (docs/APP_TELEMETRY.md)."
+  },
+  {
+   "id": "auth_distributed",
+   "name": "Distributed attempts on one account",
+   "group": "traffic",
+   "category": "distributed_account_targeting",
+   "description": "One account fails logins from many different sources in one window.",
+   "required_telemetry": [
+    "authentication logs (NDR_ML_AUTH_TABLE; not ingested by default)"
+   ],
+   "params": [
+    {
+     "key": "min_sources",
+     "target": "rules",
+     "label": "Distinct sources in one window",
+     "type": "int",
+     "default": 5,
+     "min": 1,
+     "max": 1000000
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity. A rule alone cannot reach high or critical without a second independent signal.",
+   "limitations": "Shared egress addresses and monitoring probes can look similar. Runs only when the source table is configured and has the documented columns (docs/APP_TELEMETRY.md)."
+  },
+  {
+   "id": "auth_success_after_failures",
+   "name": "Success after repeated failures",
+   "group": "traffic",
+   "category": "success_after_failures",
+   "description": "A successful login follows many failed logins from the same source to the same service.",
+   "required_telemetry": [
+    "authentication logs (NDR_ML_AUTH_TABLE; not ingested by default)"
+   ],
+   "params": [
+    {
+     "key": "min_failures",
+     "target": "rules",
+     "label": "Failures before the success",
+     "type": "int",
+     "default": 5,
+     "min": 1,
+     "max": 1000000
+    }
+   ],
+   "severity_note": "Severity is computed by the scoring model (risk, guards, firewall floor); this rule contributes evidence, not a fixed severity. A rule alone cannot reach high or critical without a second independent signal.",
+   "limitations": "An observed sequence, not confirmed compromise: the user may simply have succeeded on a later try. Runs only when the source table is configured and has the documented columns (docs/APP_TELEMETRY.md)."
+  }
+ ]
+}

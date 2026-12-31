@@ -1,0 +1,2794 @@
+{
+ "generated_from": [
+  "CSIRT-Fin Advisory 261830103401 (issued 2026-10-01)",
+  "CSIRT-Fin Advisory 261830103401_ADD.1 (issued 2026-10-15)"
+ ],
+ "sources": [
+  {
+   "id": "CSIRT-FIN-261830103401",
+   "title": "Unauthorized Fund Transfers in BFSI Entities via Payment and Disbursement API Abuse",
+   "reference": "CSIRT-Fin Advisory 261830103401",
+   "issued": "2026-10-01",
+   "tlp": "AMBER",
+   "severity": "Critical",
+   "classification": "unauthorized-fund-transfer-campaign"
+  },
+  {
+   "id": "CSIRT-FIN-261830103401-ADD1",
+   "title": "Additional IOCs, Recommendations and Detection Rules for Command-and-Control Infrastructure",
+   "reference": "CSIRT-Fin Advisory 261830103401_ADD.1",
+   "issued": "2026-10-15",
+   "tlp": "AMBER",
+   "severity": null,
+   "classification": "cyberstrikeai-c2"
+  }
+ ],
+ "entries": [
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "31[.]59[.]44[.]29"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "178[.]16[.]53[.]91"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "13[.]229[.]236[.]43"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "45[.]115[.]124[.]42"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "204[.]194[.]54[.]54"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "204[.]194[.]53[.]9"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "41[.]143[.]157[.]155"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "20[.]235[.]164[.]93"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "172[.]198[.]68[.]116"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "47[.]84[.]1[.]44"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "180[.]188[.]170[.]63"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "144[.]172[.]104[.]211"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "199[.]188[.]200[.]148"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "144[.]172[.]101[.]226"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "69[.]67[.]172[.]116"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "177[.]5[.]66[.]55"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "154[.]36[.]161[.]221"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "193[.]37[.]32[.]72, .90, .103, .105"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "45[.]92[.]229[.]1–11"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "173[.]239[.]211[.]147–175, 234–251"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "194[.]61[.]40[.]5, .7, .13, .21, .37, .55, .76, .85, .92, .95, .104, .111–.112, .127, .135, .148, .152, .154, .167, .176, .181, .184, .187, .189, .194, .202–.203, .222, .227, .238"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / IP Address",
+   "type_hint": "ip",
+   "raw": "216[.]73[.]161[.]70–90, 112–123, 129–137"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / Domain",
+   "type_hint": "domain",
+   "raw": "cloudflare[.]avicforging[.]com"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / Domain",
+   "type_hint": "domain",
+   "raw": "v[.]teruishuo[.]net"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / Domain",
+   "type_hint": "domain",
+   "raw": "web-h3w9qj[.]sat-servir[.]top"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / Domain",
+   "type_hint": "domain",
+   "raw": "content-fqw2jr[.]qshuimusic[.]top"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / Domain",
+   "type_hint": "domain",
+   "raw": "stream-o34nme[.]sat-boleto[.]top"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / Domain",
+   "type_hint": "domain",
+   "raw": "aptupdate[.]org"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / Domain",
+   "type_hint": "domain",
+   "raw": "jetpack[.]cv"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / Domain",
+   "type_hint": "domain",
+   "raw": "updateserver[.]xyz"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / Domain",
+   "type_hint": "domain",
+   "raw": "datamnw[.]com"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "f81d7f4746b3c259fe7253eae6ec948ef42fbae420d731de7cc52d8d2b516bb3",
+   "file_name": "memshell_dropper.jsp"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "25473fdccd94db3e30db2468a211754878bca2859ff4e842a5e390c5b2f020c5",
+   "file_name": "inject.jsp"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "36f1787cfbef8a944d13c97e5b4902e244ac02b94bb8357120abdd10e4812b33",
+   "file_name": "inject2.jsp"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "5a0a879f6fd3463143087b186ed670137eda32a03d59f557f4de10820c451318",
+   "file_name": "inject3.jsp"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "5d429fe76a92be62ab4ce0cf9d8c1781ea66e0df0cf91ee3f916f40271269272",
+   "file_name": "login.jsp"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "ee49e3fd18862b1e308cac905d39c74099e7018ab990dd43c5c19cd245e0335a",
+   "file_name": "recon.jsp"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "0835f8f5409a324ddedf7c50b725df7113a6af8d0aec3b50a2548f2c993e9a74",
+   "file_name": "q.jsp"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "53d1046cf3c5fb7856aebd08431bea814ddf3854f8c7e624f7cb4ef35a9b662d",
+   "file_name": "upg.war"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "8c9f971ae00ce4fe8249ad981cfd7616ac408149b6b0903f2063c35b180697d0",
+   "file_name": ".mini_agent"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "3820aa33eefa8eef499ec015e0041a304cdd44c768c7f84394f4388d0b864ee6",
+   "file_name": ".vshell"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "baa9e1746a6534242ee922111af534ca8eaaf0226d41806d81c658c5877a7e07",
+   "file_name": "upk.py / r0.py-r4.py / port.py (row 15: two hashes printed, \"port.py:\" label precedes the first; the association of the second is not stated)"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "c5d47ce5b4aface61ade3a4ef46fdf523d088eb0360c09f6d5ec561a69349cc8",
+   "file_name": "upk.py / r0.py-r4.py / port.py (row 15: two hashes printed, \"port.py:\" label precedes the first; the association of the second is not stated)"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "8eae9c03ecc12228febf500734a4dc9cb9db9ac8d74601121e34a7120ea74827",
+   "file_name": "ca.py"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "7f6cf4dc531e396ec477ae593bc358ca07c3c3bcf5722806d0c3e072f16906ca",
+   "file_name": "dc.py (and dc2.py-dc7.py)"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "4dd07ecb8b2beb55522088cdc9c0137e833ecf475cabfe1f7351aa05875863e6",
+   "file_name": "dk.py / dk2.py"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "d7513304b23e28ec37981655915e766c1787503eab31a9830852288d8b2b3e10",
+   "file_name": "ext.py"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "170f3f56a69df68496a8fceaa7211565ff516d53068b9f30e0427950fee68378",
+   "file_name": "genps.py"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "69f379c4d9f373cb0f4b9933a2ae01fa5e6c232062219014d6aebf681479774a",
+   "file_name": "gettgtpkinit.py"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "0870b63789c85e338cdc1056fcffd1a13867a8b34c33bf08621141daf51ab8a7",
+   "file_name": "kc.py / km.py (row 22: two hashes printed)"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "0f52861628a4c409130af42d3f026698ced59ee69bda494ac5d65f50b694fd08",
+   "file_name": "kc.py / km.py (row 22: two hashes printed)"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "5b27d34a29b92357f527efb54a1068c3cc8d7b5428e9fd61aae8790c6c73f348",
+   "file_name": "petitpotam.py"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "70c14a92370c06f634ae3fa1697327b9ac283c0317eb65b82df0ca4029ca5d4f",
+   "file_name": ".nm-state"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "262dd6dd508cf1d00e31306f5f897fb881761effe326935e207c6d94ea9940f6",
+   "file_name": "(row 37, no file name printed)"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "67642cb874a1de4a653491c56f4c3324fc95364da43724d07399b8a453908a18",
+   "file_name": "(row 38, no file name printed)"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "3d393bf8ea5d95dd62da2ae651e3a01454dffc7f8b06fb3c35bbcf9381f57368",
+   "file_name": "(row 39, no file name printed)"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "3858264e66ae09ff96fb21d6a45279d542144aa4ed211b95eb78828fb3b16d2c",
+   "file_name": "(row 40, no file name printed)"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "sha256",
+   "raw": "70c14a92370c06f634ae3fa1697327b9ac283c0317eb65b82df0ca4029ca5d4f",
+   "file_name": "(row 41, no file name printed)"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "memshell_dropper.jsp",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "inject.jsp",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "inject2.jsp",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "inject3.jsp",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "login.jsp",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "recon.jsp",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "q.jsp",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "upg.war",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": ".mini_agent",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": ".vshell",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "upk.py",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "port.py",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "ca.py",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "dc.py",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "dk.py",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "dk2.py",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "ext.py",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "genps.py",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "gettgtpkinit.py",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "kc.py",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "km.py",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "petitpotam.py",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": ".nm-state",
+   "note": "Printed in the advisory table next to a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name_pattern",
+   "raw": "r0.py-r4.py",
+   "note": "Printed as a range next to a hash; not expanded."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name_pattern",
+   "raw": "dc2.py-dc7.py",
+   "note": "Printed as a range next to a hash; not expanded."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "r.jsp.b64",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": ".libcrypto.so",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": ".jvmcache.so",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "ld-linux-x86-64.so",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "tcp_linux_amd64",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "king64",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "fscan",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "zsh",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": ".beamarker.dat",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": ".memfd_loader",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "rl",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "wmr32.sh",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "s107.sh",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "39.sh",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "sgdll.sh",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "jarscan.sh",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "Enum.sh",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "dl.sh",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "ku.sh",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "ku2.sh",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "findhdfc.sh",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "hdfc_tok.sh",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "t1.sh",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "t2.sh",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "lws.tar",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "neft_req.xml",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "txnreq.xml",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "txnreq2.xml",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "latest_txn.xml",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "latest10.txt",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "ps_one.xml",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "uat_txnreq.xml",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "neft_spool.sql",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "cmd.jsp",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name",
+   "raw": "c2test.txt",
+   "note": "Printed in the advisory table without a hash."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name_pattern",
+   "raw": "kn2.sh-kn17.sh",
+   "note": "Printed as a range or wildcard; not expanded."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name_pattern",
+   "raw": "pk2.sh-pk10.sh",
+   "note": "Printed as a range or wildcard; not expanded."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name_pattern",
+   "raw": "today_full.csv/.sql",
+   "note": "Printed as a range or wildcard; not expanded."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name_pattern",
+   "raw": "mcp_test.txt/mcptest.txt",
+   "note": "Printed as a range or wildcard; not expanded."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401",
+   "section": "IOCs / File name and hash",
+   "type_hint": "file_name_pattern",
+   "raw": "pwn_*.out",
+   "note": "Printed as a range or wildcard; not expanded."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "1[.]12[.]74[.]49"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "1[.]13[.]19[.]103"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "1[.]92[.]101[.]103"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "1[.]94[.]11[.]118"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "1[.]94[.]234[.]157"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "1[.]94[.]253[.]199"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "5[.]104[.]86[.]108"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "8[.]130[.]29[.]94"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "8[.]137[.]98[.]198"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "8[.]138[.]103[.]47"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "8[.]166[.]128[.]186"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "8[.]220[.]74[.]176"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "8[.]220[.]214[.]128"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "15[.]235[.]204[.]60"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "23[.]94[.]44[.]214"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "23[.]95[.]190[.]126"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "23[.]153[.]36[.]230"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "23[.]158[.]220[.]98"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "23[.]248[.]249[.]90"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "23[.]254[.]195[.]48"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "23[.]254[.]212[.]183"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "31[.]76[.]244[.]110"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "37[.]60[.]246[.]25"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "38[.]6[.]101[.]112-.113, .120"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "38[.]6[.]103[.]65, .93"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "38[.]54[.]40[.]147"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "38[.]54[.]88[.]188"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "38[.]55[.]131[.]161"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "38[.]55[.]252[.]139"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "38[.]76[.]197[.]25"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "38[.]76[.]200[.]8"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "38[.]76[.]201[.]200"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "38[.]76[.]214[.]13"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "38[.]76[.]217[.]156"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "38[.]244[.]50[.]120"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "38[.]253[.]224[.]120"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "39[.]96[.]15[.]121"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "39[.]96[.]117[.]17"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "39[.]109[.]63[.]122"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "43[.]106[.]61[.]191"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "43[.]131[.]228[.]164"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "43[.]139[.]87[.]203"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "43[.]156[.]148[.]73"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "43[.]255[.]122[.]114"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "45[.]76[.]191[.]22"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "45[.]87[.]53[.]6"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "45[.]112[.]206[.]54"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "45[.]119[.]54[.]2-.3, .8, .11, .14-.15, .22-.23, .25-.29, .39-.42, .44-.47, .49, .51, .53, .82-.84, .86-.92, .94-.96, .98, .100-.104, .106, .108-.111, .113-.114, .116, .118-.122, .124-.126, .128-.129, .131-.36, .138-.142, .144, .146, .154, .164-.165, .167, .169, .199, .201, .203-.204, .206-.208, .232, .235, .247, .249-.253"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "45[.]135[.]193[.]10"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "45[.]145[.]228[.]25"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "45[.]148[.]10[.]165"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "45[.]200[.]14[.]36"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "47[.]95[.]159[.]195"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "47[.]98[.]51[.]21"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "47[.]104[.]73[.]38"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "47[.]120[.]46[.]210"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "47[.]121[.]133[.]57"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "47[.]237[.]203[.]6"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "47[.]238[.]7[.]198"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "47[.]238[.]134[.]126"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "47[.]242[.]1[.]128"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "49[.]235[.]158[.]141"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "51[.]158[.]154[.]152"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "52[.]128[.]241[.]98"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "60[.]205[.]109[.]25"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "60[.]205[.]123[.]96"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "63[.]141[.]229[.]226-.230"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "64[.]90[.]11[.]192"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "64[.]90[.]17[.]181"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "65[.]49[.]236[.]227"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "66[.]63[.]184[.]78"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "66[.]179[.]31[.]27"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "67[.]215[.]229[.]22"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "68[.]64[.]180[.]15"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "68[.]64[.]182[.]173"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "69[.]48[.]229[.]91"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "74[.]207[.]235[.]11"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "77[.]83[.]36[.]163"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "81[.]71[.]163[.]42"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "82[.]156[.]224[.]184"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "85[.]137[.]56[.]196"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "85[.]137[.]240[.]143"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "87[.]83[.]64[.]149"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "91[.]223[.]82[.]186"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "91[.]224[.]92[.]33"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]32[.]185[.]93"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]34[.]53[.]148"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]34[.]60[.]175"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]34[.]74[.]63"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]34[.]208[.]175"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]34[.]209[.]44"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]35[.]129[.]174"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]35[.]229[.]4"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]35[.]233[.]95"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]36[.]112[.]205"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]42[.]252[.]54"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]43[.]32[.]60"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]43[.]84[.]211"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]43[.]98[.]124"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]43[.]117[.]154"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]43[.]169[.]245"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]47[.]158[.]17"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]53[.]80[.]20"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]96[.]200[.]5"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]96[.]224[.]108"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]201[.]108[.]71"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "103[.]38[.]83[.]207"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "103[.]47[.]186[.]146"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "103[.]59[.]145[.]81"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "103[.]97[.]128[.]96"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "103[.]101[.]176[.]234"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "103[.]110[.]221[.]147"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "103[.]114[.]163[.]188"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "103[.]118[.]244[.]28"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "103[.]143[.]81[.]46"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "103[.]163[.]47[.]128"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "103[.]185[.]249[.]199"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "103[.]187[.]27[.]149"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "103[.]248[.]148[.]84"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "104[.]21[.]9[.]205"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "104[.]234[.]26[.]163, .225"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "106[.]52[.]19[.]225"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "106[.]52[.]66[.]225"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "106[.]52[.]91[.]14"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "106[.]53[.]75[.]203"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "106[.]55[.]25[.]253"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "106[.]55[.]34[.]199"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "106[.]75[.]27[.]209"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "106[.]75[.]225[.]44"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "107[.]173[.]60[.]107"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "107[.]174[.]92[.]241"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "108[.]165[.]147[.]226"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "108[.]187[.]6[.]7, .9"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "110[.]41[.]178[.]247"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "110[.]188[.]67[.]55"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "111[.]68[.]4[.]13 -.14"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "111[.]229[.]144[.]163"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "114[.]55[.]29[.]229"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "115[.]190[.]150[.]233"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "116[.]228[.]56[.]131"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "117[.]21[.]86[.]196"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "117[.]55[.]228[.]81"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "117[.]72[.]29[.]14"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "117[.]72[.]46[.]208"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "118[.]99[.]55[.]153"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "118[.]107[.]13[.]94"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "118[.]195[.]142[.]234"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "118[.]195[.]190[.]181"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "119[.]29[.]165[.]82"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "119[.]45[.]105[.]71"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "121[.]40[.]69[.]150"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "123[.]60[.]2[.]166"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "124[.]155[.]252[.]63"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "124[.]198[.]132[.]250"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "124[.]221[.]167[.]25"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "129[.]146[.]97[.]8"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "129[.]159[.]44[.]38"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "129[.]226[.]71[.]134"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "130[.]94[.]38[.]29"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "138[.]249[.]133[.]120"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "138[.]252[.]249[.]198"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "139[.]162[.]179[.]198"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "142[.]4[.]37[.]248"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "143[.]109[.]37[.]87"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "143[.]246[.]138[.]216"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "144[.]76[.]194[.]213"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "144[.]91[.]87[.]241"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "149[.]104[.]29[.]60"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "151[.]243[.]126[.]22"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "152[.]32[.]189[.]145"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "154[.]8[.]155[.]23"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "154[.]36[.]161[.]9, .221"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "154[.]44[.]26[.]72"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "154[.]82[.]110[.]68"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "154[.]201[.]79[.]246"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "157[.]254[.]194[.]117"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "160[.]30[.]98[.]170"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "165[.]154[.]55[.]143"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "167[.]254[.]241[.]167"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "168[.]138[.]161[.]66"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "169[.]58[.]166[.]217"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "172[.]96[.]14[.]105"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "175[.]178[.]100[.]28"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "176[.]97[.]117[.]157"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "177[.]211[.]86[.]196"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "180[.]76[.]172[.]229"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "180[.]97[.]215[.]181"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "180[.]178[.]51[.]170"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "180[.]178[.]56[.]54"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "180[.]178[.]58[.]75, .90"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "181[.]41[.]201[.]29"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "182[.]111[.]6[.]149"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "185[.]193[.]19[.]48"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "185[.]242[.]233[.]6"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "185[.]242[.]235[.]16"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "186[.]241[.]68[.]236"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "186[.]241[.]69[.]5, .14, .26, .31, .34-.35, .64, .69, .71, .77, .86, .91, .95, .122, .126, .130, .143, .151, .171-.172, .179, .183, .189, .211-.212, .214, .217-.218, .224, .230, .232-.233, .245-.246, .251, .253"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "186[.]241[.]117[.]95"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "186[.]244[.]231[.]145, .185, .188"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "187[.]40[.]109[.]132"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "192[.]3[.]239[.]5"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "192[.]187[.]118[.]178"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "192[.]210[.]162[.]35"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "192[.]236[.]166[.]73"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "192[.]236[.]187[.]55"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "193[.]134[.]211[.]175"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "194[.]59[.]30[.]142, .207"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "194[.]233[.]82[.]177"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "195[.]123[.]219[.]144"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "198[.]12[.]115[.]18"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "198[.]23[.]196[.]131"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "202[.]61[.]141[.]148, .154, .157"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "203[.]160[.]133[.]172"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "204[.]194[.]48[.]130"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "204[.]194[.]54[.]240"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "205[.]185[.]124[.]143"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "205[.]186[.]112[.]10"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "205[.]214[.]59[.]31"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "206[.]119[.]178[.]109"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "206[.]187[.]220[.]43"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "206[.]206[.]78[.]113"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "206[.]237[.]14[.]224"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "207[.]57[.]121[.]71"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "207[.]148[.]126[.]156"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "209[.]99[.]187[.]125"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "209[.]209[.]85[.]38"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "213[.]136[.]79[.]115"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "213[.]168[.]249[.]234"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "223[.]113[.]41[.]56"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "103[.]114[.]163[.]19"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "93[.]115[.]52[.]45"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "47[.]108[.]208[.]56"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "84[.]54[.]3[.]198"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "45[.]227[.]255[.]145"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "216[.]9[.]225[.]228"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "161[.]33[.]139[.]8"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "169[.]58[.]165[.]160"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "172[.]93[.]163[.]217"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "101[.]32[.]180[.]181"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "210[.]126[.]238[.]25"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "124[.]221[.]210[.]109"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "1[.]13[.]188[.]239"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "118[.]195[.]224[.]141"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "119[.]45[.]181[.]251"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "175[.]27[.]251[.]253"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "146[.]56[.]207[.]157"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "118[.]195[.]140[.]99"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "175[.]27[.]210[.]50"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "106[.]12[.]127[.]217"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "45[.]87[.]53[.]9"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "45[.]87[.]53[.]7"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "45[.]87[.]53[.]10"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "23[.]254[.]174[.]175"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "143[.]109[.]37[.]118"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "49[.]232[.]245[.]57"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "204[.]194[.]55[.]68"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "110[.]185[.]64[.]155"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "103[.]146[.]230[.]66"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "47[.]108[.]144[.]9"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "45[.]59[.]113[.]28"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "137[.]220[.]156[.]215"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "103[.]240[.]197[.]149"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "43[.]167[.]171[.]3"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "204[.]194[.]53[.]35"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "162[.]251[.]94[.]166"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "82[.]156[.]154[.]10"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "45[.]87[.]53[.]8"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / IP Address",
+   "type_hint": "ip",
+   "raw": "137[.]220[.]156[.]229"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "45.92.29.78",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "43.153.147.151",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "101.36.112.205",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "177.211.86.196",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "117.72.223.114",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "123.207.241.22",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "52.128.241.98",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "63.141.229.226",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "63.141.229.227",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "63.141.229.228",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "63.141.229.229",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "63.141.229.230",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "104.234.26.163",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "67.215.229.22",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "8.138.103.47",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "38.54.88.188",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "192.187.118.178",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / Sigma Rule 1 DestinationIp",
+   "type_hint": "ip",
+   "raw": "49.232.230.238",
+   "note": "Listed in the Sigma rule text; not present in the addendum IOC list."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / HASH",
+   "type_hint": "sha256",
+   "raw": "1b95c2783b667ad5ffbd5b66afc367a92c314f507ba43789ec0bcda5a623a877",
+   "note": "The addendum does not say what these hashes identify."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / HASH",
+   "type_hint": "sha256",
+   "raw": "2cdeade71d6ae08909b4c434d5e328743db394020ffadb0f5be6259f4d600073",
+   "note": "The addendum does not say what these hashes identify."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / HASH",
+   "type_hint": "sha256",
+   "raw": "9f4a9309d1654c65b5f3d62e5dfff5e3e835d89af81e945157efb9a2c7aa20fc",
+   "note": "The addendum does not say what these hashes identify."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / HASH",
+   "type_hint": "sha256",
+   "raw": "a22a49f3921fa237e2c449abc930f64552ca2a38e72ede076143a262abe52924",
+   "note": "The addendum does not say what these hashes identify."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / HASH",
+   "type_hint": "sha256",
+   "raw": "d19b53bd426c74a360fb28b6e2b85cab62829ce5ef8b088617cf0051f7989807",
+   "note": "The addendum does not say what these hashes identify."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / HASH",
+   "type_hint": "sha256",
+   "raw": "e30bc89bfe77b4e7577ca4b81fe60bcbb1b47e5bcb0c91930f2621be48b7bb57",
+   "note": "The addendum does not say what these hashes identify."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Indicators (Additional) / Domain (CyberStrikeAI C2)",
+   "type_hint": "domain",
+   "raw": "cyberstrike[.]780707[.]xyz"
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.4 Response-side listener rules",
+   "type_hint": "body_sha256",
+   "raw": "1ee3908ebd1ce322c09a22fb1babb70bdb4321f0f866fc25e6eb2e8d66c42896",
+   "note": "SHA-256 of an HTTP response body (SID 9101201/9101202). Needs HTTP body data."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.4 Response-side listener rules",
+   "type_hint": "body_sha256",
+   "raw": "a5ab8a7699e699284cf698b35a5172defde53ab4db229b33d24307656cbed54b",
+   "note": "SHA-256 of an HTTP response body (SID 9101201/9101202). Needs HTTP body data."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.1 SID 1000005 (TLS 1.3)",
+   "type_hint": "ja3s",
+   "raw": "f4febc55ea12b31ae17cfb7e614afda8",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.1 SID 1000006 (TLS 1.2)",
+   "type_hint": "ja3s",
+   "raw": "174a48523e8f428b7e9132e81e6ccf9f",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.5 SID 9101301",
+   "type_hint": "tls_cert_subject",
+   "raw": "CN=CyberStrikeAI",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.5 SID 9101302 (time-bound)",
+   "type_hint": "tls_cert_subject",
+   "raw": "CN=mpmpc-win-beacon",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.5 SID 9101303 (needs verified Microsoft-asset exclusions)",
+   "type_hint": "tls_cert_subject",
+   "raw": "CN=update.microsoft.com",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.2 SID 1000012",
+   "type_hint": "http_header",
+   "raw": "X-Implant-Token",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.2 SID 9101102",
+   "type_hint": "http_header",
+   "raw": "X-Session-Token",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.2 SID 1000013",
+   "type_hint": "http_uri_path",
+   "raw": "/check_in",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.2 SID 1000015",
+   "type_hint": "http_uri_path",
+   "raw": "/tasks",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.2 SID 9101102",
+   "type_hint": "http_uri_path",
+   "raw": "/result",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.2 SID 9101102",
+   "type_hint": "http_uri_path",
+   "raw": "/upload",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.2 SID 9101102",
+   "type_hint": "http_uri_path",
+   "raw": "/file/",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.2 SID 9101102",
+   "type_hint": "http_uri_path",
+   "raw": "/ws",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.3 SID 9101103 (60-byte truncated Chrome user agent)",
+   "type_hint": "user_agent",
+   "raw": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.2 SID 1000014 (first 4 bytes of a raw TCP session)",
+   "type_hint": "tcp_magic",
+   "raw": "CSB1",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.3 SID 1000020 (git clone)",
+   "type_hint": "http_uri_path",
+   "raw": "/Ed1s0nZ/CyberStrikeAI",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.3 SID 1000021 (mirror)",
+   "type_hint": "http_uri_path",
+   "raw": "/AIPentest/CyberStrikeAI",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.3 SID 1000023 (LLM backend; legitimate for approved hosts)",
+   "type_hint": "sni_domain",
+   "raw": "dashscope.aliyuncs.com",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.3 SID 1000024 (LLM backend; legitimate for approved hosts)",
+   "type_hint": "sni_domain",
+   "raw": "api.deepseek.com",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  },
+  {
+   "source_id": "CSIRT-FIN-261830103401-ADD1",
+   "section": "Detection Rules / 1.3 SID 1000029 (chat-bot control channel)",
+   "type_hint": "sni_domain",
+   "raw": "qyapi.weixin.qq.com",
+   "note": "Reference indicator: needs telemetry this platform does not ingest."
+  }
+ ]
+}

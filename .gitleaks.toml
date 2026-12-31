@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic values used by tests"
+paths = ['(^|/)tests?/', '\.test\.(ts|tsx|cjs)$', '_test\.go$', '(^|/)test_[^/]+\.py$', 'fixtures\.ts$']

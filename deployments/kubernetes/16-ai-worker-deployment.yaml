@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ndr-ai-worker
+  namespace: ndr
+  labels:
+    app: ndr-ai-worker
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: ndr-ai-worker
+  template:
+    metadata:
+      labels:
+        app: ndr-ai-worker
+    spec:
+      terminationGracePeriodSeconds: 40
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: ai-worker
+          image: registry.example.com/utility/ndr/ndr-backend:latest
+          imagePullPolicy: Always
+          command:
+            - node
+            - server/ai/worker.ts
+          ports:
+            - name: health
+              containerPort: 8082
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: ndr-console
+            - configMapRef:
+                name: ndr-ai
+            - secretRef:
+                name: ndr-console-clickhouse
+            - secretRef:
+                name: ndr-auth-db
+            - secretRef:
+                name: ndr-ml-api-writer
+                optional: true
+          env:
+            - name: AI_HEALTH_PORT
+              value: "8082"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 384Mi
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ndr-ai-worker
+  namespace: ndr
+  labels:
+    app: ndr-ai-worker
+spec:
+  type: ClusterIP
+  selector:
+    app: ndr-ai-worker
+  ports:
+    - name: health
+      protocol: TCP
+      port: 8082
+      targetPort: health

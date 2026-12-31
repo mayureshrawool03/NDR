@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ndr-ml-models
+  namespace: ndr
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: ndr-ml-local
+  volumeName: ndr-ml-models-pv
+  resources:
+    requests:
+      storage: 1Gi

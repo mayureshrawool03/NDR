@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ndr-ai
+  namespace: ndr
+data:
+  OLLAMA_BASE_URL: "http://ollama.default.svc.cluster.local:11434"                       
+  OLLAMA_MODEL: "qwen2.5:3b-instruct-q4_K_M"                         
+  OLLAMA_TIMEOUT_SECONDS: "60"             
+  OLLAMA_MAX_CONCURRENT_REQUESTS: "1"       
+  OLLAMA_MAX_RETRIES: "1"
+  OLLAMA_KEEP_ALIVE: "10m"
+  AI_MIN_SEVERITY: "medium"                
+  AI_MAX_QUEUE: "200"
+  AI_REANALYZE_SEC: "21600"
+  AI_MAX_EVIDENCE_CHARS: "8000"             
+  AI_MAX_RESPONSE_CHARS: "8000"
+  AI_NUM_CTX: "6144"                       
+  AI_BREAKER_FAILS: "5"
+  AI_BREAKER_COOLDOWN_SEC: "60"
+  AI_FOLLOWUP_NOTIFY: "1"               

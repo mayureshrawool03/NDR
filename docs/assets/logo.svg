@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120" viewBox="0 0 640 120" role="img" aria-label="NDR">
+  <rect width="640" height="120" rx="10" fill="#0d1117"/>
+  <path d="M60 22 L96 36 V64 C96 84 80 96 60 102 C40 96 24 84 24 64 V36 Z" fill="none" stroke="#3fb950" stroke-width="4"/>
+  <circle cx="60" cy="60" r="9" fill="#3fb950"/>
+  <text x="124" y="58" font-family="Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#f0f6fc">NDR</text>
+  <text x="124" y="88" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#8b949e">Network detection and response</text>
+</svg>

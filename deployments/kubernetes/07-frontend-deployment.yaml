@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ndr-frontend
+  namespace: ndr
+  labels:
+    app: ndr-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ndr-frontend
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: ndr-frontend
+    spec:
+      containers:
+        - name: ndr-frontend
+          image: registry.example.com/utility/ndr/ndr-frontend:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ndr-frontend
+  namespace: ndr
+spec:
+  type: ClusterIP
+  selector:
+    app: ndr-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP

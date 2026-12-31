@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: ndr-notifier
+  name: ndr-notifier
+  namespace: ndr
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ndr-notifier
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: ndr-notifier
+    spec:
+      containers:
+        - name: notifier
+          image: registry.example.com/utility/ndr/ndr-backend:latest
+          imagePullPolicy: Always
+          command:
+            - node
+            - server/notify/worker.ts
+          env:
+            - name: NOTIFY_HEALTH_PORT
+              value: "8081"
+            - name: NOTIFY_INTERVAL_SEC
+              value: "15"
+          envFrom:
+            - configMapRef:
+                name: ndr-console
+            - secretRef:
+                name: ndr-console-clickhouse
+            - secretRef:
+                name: ndr-auth-db
+            - secretRef:
+                name: ndr-ml-api-writer
+                optional: true
+            - secretRef:
+                name: ndr-notify
+                optional: true
+            - secretRef:
+                name: ndr-auth-smtp
+                optional: true
+          ports:
+            - containerPort: 8081
+              name: health
+          resources:
+            limits:
+              cpu: 500m
+              memory: 384Mi
+            requests:
+              cpu: 50m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30

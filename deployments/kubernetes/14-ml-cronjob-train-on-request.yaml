@@ -1,0 +1,125 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ndr-ml-train-requested
+  namespace: ndr
+  labels:
+    app: ndr-ml
+    component: train
+
+spec:
+  schedule: "*/15 * * * *"
+  timeZone: "Asia/Kolkata"
+  concurrencyPolicy: Forbid
+  suspend: false
+  startingDeadlineSeconds: 300
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+
+  jobTemplate:
+    metadata:
+      labels:
+        app: ndr-ml
+        component: train
+
+    spec:
+      activeDeadlineSeconds: 7200
+      backoffLimit: 0
+      ttlSecondsAfterFinished: 86400
+
+      template:
+        metadata:
+          labels:
+            app: ndr-ml
+            component: train
+
+        spec:
+          restartPolicy: Never
+          terminationGracePeriodSeconds: 30
+
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
+
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: kubernetes.io/hostname
+                        operator: In
+                        values:
+                          - k8s-kairo-workernode-06
+
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchLabels:
+                      app: ndr-ml
+                      component: scorer
+                  topologyKey: kubernetes.io/hostname
+
+          containers:
+            - name: train
+              image: registry.example.com/utility/ndr/ndr-ml:latest
+              imagePullPolicy: Always
+
+              workingDir: /srv
+
+              command:
+                - /bin/sh
+                - -c
+
+              args:
+                - |
+                  set -eu
+                  echo "Checking whether NDR ML training was requested..."
+                  /usr/local/bin/python3.12 -m app train --if-requested
+                  echo "Requested NDR ML training command completed."
+
+              env:
+                - name: PYTHONPATH
+                  value: /srv
+
+              envFrom:
+                - configMapRef:
+                    name: ndr-console
+                - configMapRef:
+                    name: ndr-ml
+                - secretRef:
+                    name: ndr-ml-clickhouse
+
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  cpu: "2"
+                  memory: 4Gi
+
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop:
+                    - ALL
+
+              volumeMounts:
+                - name: models
+                  mountPath: /var/lib/ndr-ml/models
+
+                - name: tmp
+                  mountPath: /tmp
+
+          volumes:
+            - name: models
+              persistentVolumeClaim:
+                claimName: ndr-ml-models
+
+            - name: tmp
+              emptyDir:
+                sizeLimit: 2Gi

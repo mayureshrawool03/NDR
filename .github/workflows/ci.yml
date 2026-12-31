@@ -1,0 +1,46 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: make install
+      - run: make test
+      - run: cd backend && npm audit --audit-level=high
+      - run: cd frontend && npm audit --audit-level=high
+      - run: pip install pip-audit && pip-audit -r ml/requirements.txt
+  images:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: backend, context: ".", file: "docker/backend.Dockerfile" }
+          - { name: frontend, context: ".", file: "docker/frontend.Dockerfile" }
+          - { name: ml, context: ".", file: "docker/ml.Dockerfile" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: docker build -t app:ci -f "${{ matrix.file }}" "${{ matrix.context }}"
+      - name: Scan image
+        run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity CRITICAL --ignore-unfixed --exit-code 1 app:ci
+
+  secrets-and-dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secret scan (gitleaks)
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest git /repo --redact --config /repo/.gitleaks.toml
+      - name: Dependency and misconfiguration scan (Trivy)
+        run: docker run --rm -v "$PWD:/repo" aquasec/trivy:latest fs --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 /repo

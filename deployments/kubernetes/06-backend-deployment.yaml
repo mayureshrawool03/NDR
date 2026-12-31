@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ndr-backend
+  namespace: ndr
+  labels:
+    app: ndr-backend
+spec:
+  replicas: 1   # login/reset rate limiter is in-process: keep one replica
+  selector:
+    matchLabels:
+      app: ndr-backend
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: ndr-backend
+    spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: auth-migrate
+          image: registry.example.com/utility/ndr/ndr-backend:latest  
+          imagePullPolicy: Always
+          command: ["node", "server/auth/migrate.ts"]
+          envFrom:
+            - configMapRef:
+                name: ndr-console
+            - secretRef:
+                name: ndr-auth-db
+          securityContext:
+            allowPrivilegeEscalation: false
+      containers:
+        - name: ndr-backend
+          image: registry.example.com/utility/ndr/ndr-backend:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8787
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: ndr-console
+            - secretRef:
+                name: ndr-console-clickhouse
+            - secretRef:
+                name: ndr-auth-db          # provides PGPASSWORD (this was missing)
+            - secretRef:
+                name: ndr-auth-bootstrap   # first administrator, read only while there are no users
+            - secretRef:
+                name: ndr-auth-smtp
+                optional: true
+          env:
+            - name: HOST
+              value: "0.0.0.0"
+            - name: PORT
+              value: "8787"
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 15
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              # the Source -> Destination analysis report holds every pair in memory (about 450 MB at its 500,000-pair limit)
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false

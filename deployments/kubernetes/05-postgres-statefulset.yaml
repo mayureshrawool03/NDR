@@ -1,0 +1,106 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app: ndr-postgres
+  name: ndr-postgres
+  namespace: ndr
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ndr-postgres
+  serviceName: ndr-postgres
+  template:
+    metadata:
+      labels:
+        app: ndr-postgres
+    spec:
+      containers:
+      - env:
+        - name: POSTGRES_DB
+          value: ndr_auth
+        - name: POSTGRES_USER
+          value: ndr_auth
+        - name: PGDATA
+          value: /var/lib/postgresql/data/pgdata
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: POSTGRES_PASSWORD
+              name: ndr-auth-db
+        image: postgres:16-alpine
+        livenessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -U
+            - ndr_auth
+            - -d
+            - ndr_auth
+          initialDelaySeconds: 20
+          periodSeconds: 20
+        name: postgres
+        ports:
+        - containerPort: 5432
+          name: pg
+        readinessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -U
+            - ndr_auth
+            - -d
+            - ndr_auth
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+        volumeMounts:
+        - mountPath: /var/lib/postgresql/data
+          name: data
+      initContainers:
+      - command:
+        - sh
+        - -c
+        - chown -R 70:70 /var/lib/postgresql/data && chmod 700 /var/lib/postgresql/data
+        image: postgres:16-alpine
+        name: fix-perms
+        securityContext:
+          runAsUser: 0
+        volumeMounts:
+        - mountPath: /var/lib/postgresql/data
+          name: data
+      securityContext:
+        fsGroup: 70
+        seccompProfile:
+          type: RuntimeDefault
+  volumeClaimTemplates:
+  - metadata:
+      name: data
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 5Gi
+      storageClassName: ndr-manual
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ndr-postgres
+  namespace: ndr
+spec:
+  ports:
+  - name: pg
+    port: 5432
+    targetPort: pg
+  selector:
+    app: ndr-postgres

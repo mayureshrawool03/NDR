@@ -1,0 +1,128 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ndr-ml-train-supervised
+  namespace: ndr
+  labels:
+    app: ndr-ml
+    component: train-supervised
+
+spec:
+  schedule: "30 3 * * 0"
+  timeZone: "Asia/Kolkata"
+  concurrencyPolicy: Forbid
+  suspend: false
+  startingDeadlineSeconds: 600
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+
+  jobTemplate:
+    metadata:
+      labels:
+        app: ndr-ml
+        component: train-supervised
+
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 3600
+      ttlSecondsAfterFinished: 86400
+
+      template:
+        metadata:
+          labels:
+            app: ndr-ml
+            component: train-supervised
+
+        spec:
+          restartPolicy: Never
+          terminationGracePeriodSeconds: 30
+
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
+
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: kubernetes.io/hostname
+                        operator: In
+                        values:
+                          - k8s-kairo-workernode-06
+
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchLabels:
+                      app: ndr-ml
+                      component: scorer
+                  topologyKey: kubernetes.io/hostname
+
+          containers:
+            - name: train-supervised
+              image: registry.example.com/utility/ndr/ndr-ml:latest
+              imagePullPolicy: Always
+
+              workingDir: /srv
+
+              command:
+                - /bin/sh
+                - -c
+
+              args:
+                - |
+                  set -eu
+
+                  echo "Starting NDR ML supervised training..."
+
+                  /usr/local/bin/python3.12 -m app train-supervised
+
+                  echo "NDR ML supervised training completed successfully."
+
+              env:
+                - name: PYTHONPATH
+                  value: /srv
+
+              envFrom:
+                - configMapRef:
+                    name: ndr-console
+                - configMapRef:
+                    name: ndr-ml
+                - secretRef:
+                    name: ndr-ml-clickhouse
+
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 512Mi
+                limits:
+                  cpu: "2"
+                  memory: 2Gi
+
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop:
+                    - ALL
+
+              volumeMounts:
+                - name: models
+                  mountPath: /var/lib/ndr-ml/models
+
+                - name: tmp
+                  mountPath: /tmp
+
+          volumes:
+            - name: models
+              persistentVolumeClaim:
+                claimName: ndr-ml-models
+
+            - name: tmp
+              emptyDir:
+                sizeLimit: 1Gi

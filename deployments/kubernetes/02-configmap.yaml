@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ndr-console
+  namespace: ndr
+data:
+  CH_URL: "http://10.40.100.230:8123"
+  CH_DATABASE: "network-logs"
+  CH_TABLE: "traffic_logs"
+  CH_THREAT_TABLE: "threat_logs"
+  QUERY_TIMEOUT_SEC: "30"
+  # Destination DNS panel and analysis report. To show internal hostnames, set your corporate DNS server(s) here and uncomment.
+  # First confirm the backend pods can reach them on port 53. 192.168.80.151 answered for internal names from an analyst workstation.
+  # NDR_REPORT_DNS_INTERNAL_SERVERS: "192.168.80.151"
+  MAX_RESULT_ROWS: "100000"
+  NDR_EXTERNAL_ZONES: "WAN"
+  PUBLIC_URL: "https://ndr.example.com"
+  TRUST_PROXY: "1"
+  TRUSTED_PROXY_HOPS: "1"
+  NODE_ENV: "production"
+  COOKIE_SECURE: "1"
+  NDR_INITIAL_ADMIN_EMAIL: "admin@example.com"
+  PGHOST: "ndr-postgres"
+  PGPORT: "5432"
+  PGDATABASE: "ndr_auth"
+  PGUSER: "ndr_auth"
+  SESSION_IDLE_TIMEOUT: "30m"
+  SESSION_MAX_LIFETIME: "12h"
+  AUTH_MAX_FAILED_ATTEMPTS: "5"
+  AUTH_LOCKOUT_DURATION: "15m"
+  PASSWORD_MIN_LENGTH: "8"
+  PASSWORD_HISTORY: "5"
+  INVENTORY_CACHE_SEC: "30"
+  NDR_RISK_MAX_ESCALATION: "1"
+  NOTIFY_SLACK_FORMAT: "incident"
+  ABUSEIPDB_ENABLED: "0"
+  ABUSEIPDB_MAX_AGE_IN_DAYS: "30"
+  ABUSEIPDB_TIMEOUT_SECONDS: "5"
+  ABUSEIPDB_CACHE_TTL_SECONDS: "86400"
+  ABUSEIPDB_MAX_LOOKUPS_PER_MINUTE: "20"
+  ABUSEIPDB_DAILY_BUDGET: "800"
+  CH_MAX_CONCURRENCY: "3"
+  CH_MAX_MEMORY_BYTES: "2000000000"
+  TI_DEFAULT_IOC_TTL_DAYS: '90'
+  TI_DETECTION_ENABLED: '1'
+  TI_ENFORCEMENT_ENABLED: '0'
+  TI_HUNT_MAX_DAYS: '90'
+  TI_MAX_BLOCK_HOURS: '72'
+  TI_SCAN_INTERVAL_SEC: '300'
+  TRUST_PROXY: '1'
+  TRUSTED_PROXY_HOPS: '1'
