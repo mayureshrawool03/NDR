@@ -189,6 +189,7 @@ No application screenshots are published yet. Add only genuine captures from a r
 
 - [Architecture documentation](docs/architecture/README.md)
 - [Technical audit](docs/AUDIT.md)
+- [Portfolio walkthrough for reviewers](docs/portfolio-walkthrough.md)
 - [Destination enrichment](docs/destination-enrichment.md)
 - [AWS IP ranges](docs/aws-ip-ranges.md)
 - [Screenshot capture guidance](docs/screenshots.md)
